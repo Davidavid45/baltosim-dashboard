@@ -549,17 +549,17 @@ footer{background:#fff;border-top:1px solid #e2e6ea;padding:7px 20px;display:fle
       <div><div class="sec-hd">neighbourhood and desert breakdown</div>
       <div class="r2">
         <div class="card"><div class="ct">Neighbourhood delta comparison</div>
-          <table class="tbl"><thead><tr><th>Neighbourhood</th><th>Matched</th><th>Mean ΔTT</th><th>Med ΔTT</th><th>Improved&gt;5</th><th>Worsened&gt;5</th></tr></thead>
+          <table class="tbl"><thead><tr><th>Neighbourhood</th><th>Matched</th><th>Mean TT change</th><th>Improved&gt;5</th><th>Worsened&gt;5</th></tr></thead>
           <tbody>
-            <tr><td>Coldstream</td><td>43</td><td class="delta-pos">−1.4</td><td>0.0</td><td class="good">3</td><td>0</td></tr>
-            <tr><td>Balt. Midway</td><td>73</td><td class="delta-pos">−1.2</td><td>0.0</td><td class="good">5</td><td>1</td></tr>
-            <tr><td>Harlem Park</td><td>195</td><td class="delta-pos">−1.1</td><td>0.0</td><td class="good">10</td><td>0</td></tr>
-            <tr><td>Res. Hill</td><td>53</td><td class="delta-pos">−0.8</td><td>0.0</td><td>2</td><td>0</td></tr>
-            <tr><td>Penn/Fayette</td><td>122</td><td class="delta-pos">−0.5</td><td>0.0</td><td>3</td><td>1</td></tr>
-            <tr><td>Rosemont</td><td>82</td><td class="delta-pos">−0.5</td><td>0.0</td><td>3</td><td>0</td></tr>
-            <tr><td>Penn North</td><td>79</td><td class="delta-pos">−0.2</td><td>0.0</td><td>1</td><td>0</td></tr>
-            <tr><td>Cherry Hill</td><td>58</td><td class="delta-pos">−0.2</td><td>0.0</td><td>1</td><td>0</td></tr>
-            <tr><td>W. Arlington</td><td>84</td><td>0.0</td><td>0.0</td><td>0</td><td>0</td></tr>
+            <tr><td>Coldstream</td><td>43</td><td class="delta-pos">-1.4</td><td class="good">3</td><td>0</td></tr>
+            <tr><td>Balt. Midway</td><td>73</td><td class="delta-pos">-1.2</td><td class="good">5</td><td>1</td></tr>
+            <tr><td>Harlem Park</td><td>195</td><td class="delta-pos">-1.1</td><td class="good">10</td><td>0</td></tr>
+            <tr><td>Res. Hill</td><td>53</td><td class="delta-pos">-0.8</td><td>2</td><td>0</td></tr>
+            <tr><td>Penn/Fayette</td><td>122</td><td class="delta-pos">-0.5</td><td>3</td><td>1</td></tr>
+            <tr><td>Rosemont</td><td>82</td><td class="delta-pos">-0.5</td><td>3</td><td>0</td></tr>
+            <tr><td>Penn North</td><td>79</td><td class="delta-pos">-0.2</td><td>1</td><td>0</td></tr>
+            <tr><td>Cherry Hill</td><td>58</td><td class="delta-pos">-0.2</td><td>1</td><td>0</td></tr>
+            <tr><td>W. Arlington</td><td>84</td><td>0.0</td><td>0</td><td>0</td></tr>
           </tbody></table>
           <div class="find">Coldstream and Harlem Park show the strongest mean improvement. Cherry Hill sees minimal benefit — CityLink routes do not primarily serve this area. <strong>Median ΔTT = 0 for all CDL neighbourhoods</strong> — most individual trips are unchanged.</div>
         </div>
@@ -704,9 +704,9 @@ footer{background:#fff;border-top:1px solid #e2e6ea;padding:7px 20px;display:fle
       <div class="card"><div class="ct">What changed for app trips?</div>
         <table class="tbl"><thead><tr><th>Metric</th><th>Baseline</th><th>CityLink</th><th>Change</th></tr></thead><tbody>
           <tr><td>Routed trips</td><td>1,641</td><td>1,641</td><td>0</td></tr>
-          <tr><td>Median travel time</td><td>49.0 min</td><td>48.5 min</td><td class="delta-pos">?0.6 min</td></tr>
-          <tr><td>Mean wait</td><td>32.4 min</td><td>31.6 min</td><td class="delta-pos">?0.8 min</td></tr>
-          <tr><td>Trips over 75 min</td><td>29.6%</td><td>28.9%</td><td class="delta-pos">?0.7 pts</td></tr>
+          <tr><td>Median travel time</td><td>49.0 min</td><td>48.5 min</td><td class="delta-pos">-0.6 min</td></tr>
+          <tr><td>Mean wait</td><td>32.4 min</td><td>31.6 min</td><td class="delta-pos">-0.8 min</td></tr>
+          <tr><td>Trips over 75 min</td><td>29.6%</td><td>28.9%</td><td class="delta-pos">-0.7 pts</td></tr>
         </tbody></table>
         <div class="find">This panel avoids individual outlier trips and focuses on the comparison metrics that are stable enough to present.</div>
       </div>    </div></div>
@@ -718,11 +718,11 @@ footer{background:#fff;border-top:1px solid #e2e6ea;padding:7px 20px;display:fle
   <div class="qs-wrap">
     <div class="verdict">
       <div class="verdict-label">Questions You Might Have</div>
-      <div class="verdict-title">The scenario story is modest on purpose ? it reveals which problems frequency can and cannot solve</div>
+      <div class="verdict-title">The scenario story is modest on purpose - it reveals which problems frequency can and cannot solve</div>
       <div class="verdict-caption">These panels answer the likely stakeholder questions behind the results: why Cherry Hill remains difficult, why transit desert trips fail less often, and which neighborhoods actually benefit from CityLink frequency improvements.</div>
     </div>
     <div class="body">
-      <div><div class="sec-hd">1 ? Why is Cherry Hill so bad?</div>
+      <div><div class="sec-hd">1 - Why is Cherry Hill so bad?</div>
       <div class="r3">
         <div class="card"><div class="ct">Cherry Hill burden profile</div>
           <div class="ch" style="height:185px"><canvas id="q-cherry" aria-label="Cherry Hill burden profile"></canvas></div>
@@ -734,12 +734,12 @@ footer{background:#fff;border-top:1px solid #e2e6ea;padding:7px 20px;display:fle
           <div class="find">The issue is not unusually long walking access. Cherry Hill walk time is roughly in line with the system, while wait time is much higher. Riders can often be routed, but the scheduled path is slow and connection-heavy.</div>
         </div>
         <div class="card"><div class="ct">CityLink scenario test</div>
-          <div class="mg mg2" style="margin-bottom:8px"><div class="mb"><div class="mb-l">Mean ?TT</div><div class="mb-v">?0.2 min</div></div><div class="mb"><div class="mb-l">Trips improved &gt;5</div><div class="mb-v">1</div></div></div>
+          <div class="mg mg2" style="margin-bottom:8px"><div class="mb"><div class="mb-l">Mean TT change</div><div class="mb-v">-0.2 min</div></div><div class="mb"><div class="mb-l">Trips improved &gt;5</div><div class="mb-v">1</div></div></div>
           <div class="find find-warn">The CityLink frequency scenario gives Cherry Hill essentially zero improvement. That is the proof: this is a structural connection problem, not a simple headway problem on the improved corridors.</div>
         </div>
       </div></div>
 
-      <div><div class="sec-hd">2 ? Why do transit desert trips fail less often?</div>
+      <div><div class="sec-hd">2 - Why do transit desert trips fail less often?</div>
       <div class="r2">
         <div class="card"><div class="ct">Lower failure, higher burden</div>
           <div class="ch" style="height:210px"><canvas id="q-desert" aria-label="Desert lower failure but higher burden"></canvas></div>
@@ -751,18 +751,18 @@ footer{background:#fff;border-top:1px solid #e2e6ea;padding:7px 20px;display:fle
         </div>
       </div></div>
 
-      <div><div class="sec-hd">3 ? Which neighbourhoods benefit most from the scenario?</div>
+      <div><div class="sec-hd">3 - Which neighbourhoods benefit most from the scenario?</div>
       <div class="r2">
         <div class="card"><div class="ct">Ranked by mean travel-time improvement</div>
           <div class="ch" style="height:230px"><canvas id="q-neigh" aria-label="Neighborhood scenario benefit ranking"></canvas></div>
           <div class="find find-ok">Coldstream, Baltimore Midway, and Harlem Park show the clearest average improvement. Cherry Hill and West Arlington barely move.</div>
         </div>
         <div class="card"><div class="ct">How to read this</div>
-          <table class="tbl"><thead><tr><th>Neighbourhood</th><th>Mean ?TT</th><th>Improved &gt;5</th><th>Interpretation</th></tr></thead><tbody>
-            <tr><td>Coldstream</td><td class="delta-pos">?1.4</td><td class="good">3</td><td>strongest average gain</td></tr>
-            <tr><td>Balt. Midway</td><td class="delta-pos">?1.2</td><td class="good">5</td><td>corridor frequency helps</td></tr>
-            <tr><td>Harlem Park</td><td class="delta-pos">?1.1</td><td class="good">18</td><td>largest CDL improved count</td></tr>
-            <tr><td>Cherry Hill</td><td>?0.2</td><td>1</td><td>near-zero scenario signal</td></tr>
+          <table class="tbl"><thead><tr><th>Neighbourhood</th><th>Mean TT change</th><th>Improved &gt;5</th><th>Interpretation</th></tr></thead><tbody>
+            <tr><td>Coldstream</td><td class="delta-pos">-1.4</td><td class="good">3</td><td>strongest average gain</td></tr>
+            <tr><td>Balt. Midway</td><td class="delta-pos">-1.2</td><td class="good">5</td><td>corridor frequency helps</td></tr>
+            <tr><td>Harlem Park</td><td class="delta-pos">-1.1</td><td class="good">18</td><td>largest CDL improved count</td></tr>
+            <tr><td>Cherry Hill</td><td>-0.2</td><td>1</td><td>near-zero scenario signal</td></tr>
           </tbody></table>
           <div class="find">The scenario is doing what it was designed to do: improve selected CityLink corridors. It is not a universal accessibility fix.</div>
         </div>
