@@ -577,8 +577,20 @@ footer{background:#fff;border-top:1px solid #e2e6ea;padding:7px 20px;display:fle
         </div>
       </div></div>
 
-
       <!-- COMPARE ROW 3 -->
+      <div><div class="sec-hd">wait and walk change distribution</div>
+      <div class="r2">
+        <div class="card"><div class="ct">How wait and walk changed</div>
+          <div class="ch" style="height:215px"><canvas id="c-waitwalk-delta" aria-label="Wait and walk change distribution"></canvas></div>
+          <div class="find find-ok">The scenario signal is wait-time reduction. About 1,000 matched trips save more than 5 minutes of wait, while walk time is almost unchanged for nearly all trips.</div>
+        </div>
+        <div class="card"><div class="ct">Why this matters</div>
+          <div class="mg mg3" style="margin-bottom:8px"><div class="mb"><div class="mb-l">Wait saved &gt;5 min</div><div class="mb-v good">1,000</div></div><div class="mb"><div class="mb-l">Walk changed within 2 min</div><div class="mb-v">32,925</div></div><div class="mb"><div class="mb-l">Mean ?walk</div><div class="mb-v">0.0 min</div></div></div>
+          <div class="find">This supports the scenario interpretation: CityLink frequency improvements mostly reduce waiting on existing paths. They do not materially change walking access or create many new routable paths.</div>
+        </div>
+      </div></div>
+
+      <!-- COMPARE ROW 4 -->
       <div><div class="sec-hd">which trips benefit most?</div>
       <div class="r2">
         <div class="card"><div class="ct">Trips helped by path type</div>
@@ -684,23 +696,20 @@ footer{background:#fff;border-top:1px solid #e2e6ea;padding:7px 20px;display:fle
         </div>
         <div class="find-ok find" style="margin-top:8px">App trips show a clearer scenario signal than the full regional model: 118 improve by more than 2 minutes, 91 improve by more than 5 minutes, and only 1 worsens by more than 2 minutes.</div>
       </div>
-      <div class="card"><div class="ct">How app trip times change under CityLink</div>
-        <div class="ch" style="height:175px"><canvas id="app-delta" aria-label="App delta distribution"></canvas></div>
-        <div class="find find-ok">Each bar compares the same observed app trip under baseline vs CityLink. Left bars are faster in the scenario; the center bar means essentially unchanged. The key story: 118 trips improve by at least 2 minutes while only 1 gets worse.</div>
+      <div class="card"><div class="ct">BALTO App scenario summary</div>
+        <div class="mg mg2" style="margin-bottom:8px"><div class="mb"><div class="mb-l">Improved ?2 min</div><div class="mb-v good">118</div></div><div class="mb"><div class="mb-l">Improved ?5 min</div><div class="mb-v good">91</div></div></div>
+        <div class="mg mg2" style="margin-bottom:8px"><div class="mb"><div class="mb-l">Within ?2 min</div><div class="mb-v">1,522</div></div><div class="mb"><div class="mb-l">Worsened ?2 min</div><div class="mb-v bad">1</div></div></div>
+        <div class="find find-ok">For the BALTO App sample, the scenario effect is small but clean: nearly all trips are unchanged, a meaningful group improves, and only one trip worsens by at least 2 minutes.</div>
       </div>
-      <div class="card"><div class="ct">Sample app trips — baseline vs scenario</div>
-        <div style="overflow-x:auto">
-        <table class="tbl"><thead><tr><th>Trip ID</th><th>Baseline TT</th><th>Scenario TT</th><th>Delta</th><th>Router mode</th><th>Observed mode</th></tr></thead>
-        <tbody>
-          <tr><td>1631</td><td>203.3</td><td>41.5</td><td class="delta-pos">-161.7</td><td>LOCAL_BUS</td><td>METRO</td></tr>
-          <tr><td>354</td><td>98.9</td><td>55.0</td><td class="delta-pos">-43.9</td><td>LOCAL_BUS</td><td>METRO</td></tr>
-          <tr><td>213</td><td>58.5</td><td>22.5</td><td class="delta-pos">-36.0</td><td>LOCAL_BUS</td><td>LOCAL_BUS</td></tr>
-          <tr><td>Summary</td><td colspan="5" style="text-align:left;color:#6b7280;font-family:'Inter'">1,522 trips are within +/-2 min; 118 improve by &gt;2 min; 1 worsens by &gt;2 min.</td></tr>
+      <div class="card"><div class="ct">What changed for app trips?</div>
+        <table class="tbl"><thead><tr><th>Metric</th><th>Baseline</th><th>CityLink</th><th>Change</th></tr></thead><tbody>
+          <tr><td>Routed trips</td><td>1,641</td><td>1,641</td><td>0</td></tr>
+          <tr><td>Median travel time</td><td>49.0 min</td><td>48.5 min</td><td class="delta-pos">?0.6 min</td></tr>
+          <tr><td>Mean wait</td><td>32.4 min</td><td>31.6 min</td><td class="delta-pos">?0.8 min</td></tr>
+          <tr><td>Trips over 75 min</td><td>29.6%</td><td>28.9%</td><td class="delta-pos">?0.7 pts</td></tr>
         </tbody></table>
-        </div>
-        <div class="find" style="margin-top:8px">Router mode vs observed mode mismatches are expected — the router finds the optimal path under the schedule while observed trips reflect actual rider choices which may differ. Mode mismatch does not indicate error.</div>
-      </div>
-    </div></div>
+        <div class="find">This panel avoids individual outlier trips and focuses on the comparison metrics that are stable enough to present.</div>
+      </div>    </div></div>
   </div>
 </div><!-- end v-app -->
 
@@ -717,12 +726,12 @@ footer{background:#fff;border-top:1px solid #e2e6ea;padding:7px 20px;display:fle
       <div class="r3">
         <div class="card"><div class="ct">Cherry Hill burden profile</div>
           <div class="ch" style="height:185px"><canvas id="q-cherry" aria-label="Cherry Hill burden profile"></canvas></div>
-          <div class="find find-warn">Cherry Hill is not mainly a routing failure story. Its failure rate is only <strong>9.4%</strong>, but routed trips carry very high wait and transfer burden.</div>
+          <div class="find find-warn">Cherry Hill is not mainly a routing failure story. Its failure rate is only <strong>9.4%</strong>, but routed trips carry very high wait burden while walking access is similar to the systemwide median.</div>
         </div>
         <div class="card"><div class="ct">The compounding problem</div>
-          <div class="mg mg2" style="margin-bottom:8px"><div class="mb"><div class="mb-l">Median wait</div><div class="mb-v bad">36.1 min</div></div><div class="mb"><div class="mb-l">Avg transfers</div><div class="mb-v bad">1.03</div></div></div>
+          <div class="mg mg2" style="margin-bottom:8px"><div class="mb"><div class="mb-l">Median wait</div><div class="mb-v bad">36.1 min</div></div><div class="mb"><div class="mb-l">Median walk</div><div class="mb-v">19.1 min</div></div></div>
           <div class="mg mg2" style="margin-bottom:8px"><div class="mb"><div class="mb-l">Median TT</div><div class="mb-v bad">70.5 min</div></div><div class="mb"><div class="mb-l">Trips &gt;75 min</div><div class="mb-v bad">46.6%</div></div></div>
-          <div class="find">The issue is wait time plus forced transfers compounding. Riders can often be routed, but the path is slow because the network does not connect Cherry Hill efficiently to the relevant destinations.</div>
+          <div class="find">The issue is not unusually long walking access. Cherry Hill walk time is roughly in line with the system, while wait time is much higher. Riders can often be routed, but the scheduled path is slow and connection-heavy.</div>
         </div>
         <div class="card"><div class="ct">CityLink scenario test</div>
           <div class="mg mg2" style="margin-bottom:8px"><div class="mb"><div class="mb-l">Mean ?TT</div><div class="mb-v">?0.2 min</div></div><div class="mb"><div class="mb-l">Trips improved &gt;5</div><div class="mb-v">1</div></div></div>
@@ -765,7 +774,7 @@ footer{background:#fff;border-top:1px solid #e2e6ea;padding:7px 20px;display:fle
         <div class="card"><div class="ct">What does walk-only mean?</div><div class="find">Walk-only means the router found walking to be more viable than using scheduled transit for that OD pair. It usually indicates poor transit competitiveness, not a special walking mode in the demand model.</div></div>
         <div class="card"><div class="ct">Why are CityLink gains modest?</div><div class="find">The scenario improves frequency on selected CityLink routes. It does not add major new coverage, extend overnight spans, or redesign disconnected trip patterns, so most trips remain similar.</div></div>
         <div class="card"><div class="ct">Regional trips vs BALTO App trips</div><div class="find">Regional trips show the broader modeled demand pattern. BALTO App trips are observed real-rider trips, so they are better for validation and concrete examples, but they are not a full regional sample.</div></div>
-        <div class="card"><div class="ct">What would fix Cherry Hill?</div><div class="find">Cherry Hill likely needs a direct connection strategy: fewer forced transfers, better timed connections to major job and rail nodes, and service changes that touch the neighborhood directly rather than only improving downtown corridors.</div></div>
+        
       </div></div>
     </div>
   </div>
@@ -894,6 +903,11 @@ function buildCharts(){
       x:{ticks:{color:tc,font:{size:9}},grid:{color:gc}},
       y:{ticks:{color:tc,font:{size:9}},grid:{color:gc},title:{display:true,text:'mean ΔTT',color:tc,font:{size:8}}},
       y2:{position:'right',ticks:{color:tc,font:{size:9}},grid:{display:false},title:{display:true,text:'trips improved',color:tc,font:{size:8}}}}});
+  mk('c-waitwalk-delta','bar',{labels:['>20 min saved','10-20 saved','5-10 saved','2-5 saved','within 2 min','2-5 worse','5-10 worse','10-20 worse','>20 worse'],
+    datasets:[{label:'Wait change',data:[247,293,460,670,31367,77,52,17,31],backgroundColor:G+'99',borderWidth:0,borderRadius:2},
+              {label:'Walk change',data:[12,46,69,68,32925,29,23,33,9],backgroundColor:B+'66',borderWidth:0,borderRadius:2}]},
+    {plugins:{legend:{display:true,labels:{color:tc,font:{size:9},boxWidth:8,padding:5}}},scales:{x:{ticks:{color:tc,font:{size:8},maxRotation:35},grid:{color:gc}},y:{ticks:{color:tc,font:{size:8}},grid:{color:gc},title:{display:true,text:'matched trips',color:tc,font:{size:8}}}}});
+
 
   // APP
   mk('app-tt-hist','bar',{labels:TT_LBLS,datasets:[{data:[1.6,10.1,14.6,13.2,11.3,8.2,7.4,7.1,5.4,5.7,2.7,2.4,0.9,2.1,1.5,5.7],
@@ -908,12 +922,9 @@ function buildCharts(){
   mk('app-s-wait','bar',{labels:WAIT_LBLS,datasets:[{data:[19.0,14.4,9.2,7.4,7.4,6.5,11.3,7.0,4.1,13.7],
     backgroundColor:[G,G,G,B,B,B,A,A,R,R].map(c=>c+'99'),borderWidth:0,borderRadius:2}]},
     {scales:{x:{ticks:{color:tc,font:{size:8}},grid:{color:gc},title:{display:true,text:'wait (min)',color:tc,font:{size:8}}},y:{ticks:{color:tc,font:{size:8}},grid:{color:gc},title:{display:true,text:'%',color:tc,font:{size:8}}}}});
-  mk('app-delta','bar',{labels:['>20 better','10-20 better','5-10 better','2-5 better','within 2','2-5 worse','5-10 worse','>10 worse'],
-    datasets:[{data:[17,17,57,27,1522,0,0,1],backgroundColor:[G,G,G,T,'#9ca3af',A,R,R].map(c=>c+'99'),borderWidth:0,borderRadius:2}]},
-    {scales:{x:{ticks:{color:tc,font:{size:8},maxRotation:45},grid:{color:gc}},y:{ticks:{color:tc,font:{size:8}},grid:{color:gc},title:{display:true,text:'app trips',color:tc,font:{size:8}}}}});
-  mk('q-cherry','bar',{labels:['Failure rate','Median wait','Avg transfers','Trips >75 min'],
-    datasets:[{label:'Cherry Hill',data:[9.4,36.1,1.03,46.6],backgroundColor:[A,R,R,R].map(c=>c+'99'),borderWidth:0,borderRadius:3},
-              {label:'System reference',data:[18.4,17.7,0.6,33.0],backgroundColor:[B,B,B,B].map(c=>c+'66'),borderWidth:0,borderRadius:3}]},
+ mk('q-cherry','bar',{labels:['Failure rate','Median wait','Median walk','Trips >75 min'],
+    datasets:[{label:'Cherry Hill',data:[9.4,36.1,19.1,46.6],backgroundColor:[A,R,B,R].map(c=>c+'99'),borderWidth:0,borderRadius:3},
+              {label:'System reference',data:[18.4,17.7,19.4,33.0],backgroundColor:[B,B,B,B].map(c=>c+'66'),borderWidth:0,borderRadius:3}]},
     {plugins:{legend:{display:true,labels:{color:tc,font:{size:9},boxWidth:8,padding:5}}},scales:{x:{ticks:{color:tc,font:{size:8},maxRotation:20},grid:{color:gc}},y:{ticks:{color:tc,font:{size:8}},grid:{color:gc}}}});
   mk('q-desert','bar',{labels:['Fail rate','Mean TT','Wait gap','Wait >30'],
     datasets:[{label:'Transit desert',data:[5.4,71.6,3.2,38.1],backgroundColor:[G,R,A,A].map(c=>c+'99'),borderWidth:0,borderRadius:3},
